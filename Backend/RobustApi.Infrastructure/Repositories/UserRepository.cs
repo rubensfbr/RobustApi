@@ -1,0 +1,29 @@
+﻿using Microsoft.EntityFrameworkCore;
+using RobustApi.Domain.Entities;
+using RobustApi.Domain.Interfaces;
+using RobustApi.Infrastructure.Data;
+
+namespace RobustApi.Infrastructure.Repositories
+{
+    public class UserRepository(AppDbContext context) : IUserRepository
+    {
+        private readonly AppDbContext _context = context;
+
+        public async Task RegisterUser(User user, CancellationToken ct)
+        {
+            await _context.User.AddAsync(user, ct);
+            await _context.SaveChangesAsync(ct);
+        }
+
+        public async Task<User?> GetByEmail(string email, CancellationToken ct)
+        {
+            // 1. AsNoTracking: Melhora a performance em consultas de leitura pura (read-only)
+            // 2. FirstOrDefaultAsync: Busca o primeiro registro que bate com o e-mail
+            // 3. CancellationToken: Permite cancelar a busca se o usuário desistir da requisição
+             return await _context.User
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Email == email, ct);
+        }
+
+    }
+}
