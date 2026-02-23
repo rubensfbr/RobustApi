@@ -33,7 +33,7 @@ namespace RobustApi.Application.Usecases.User.Register
 
         private async Task Validate(RequestRegisterUser request, CancellationToken ct)
         {
-            var result = await _validator.ValidateAsync(request);
+            var result = await _validator.ValidateAsync(request, ct);
 
             var emailExist = await _repository.GetByEmail(request.Email, ct);
             if (emailExist != null)

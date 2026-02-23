@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using RobustApi.Application.Usecases.User.ListUsers;
 using RobustApi.Application.Usecases.User.Login;
 using RobustApi.Application.Usecases.User.Register;
 
@@ -21,6 +22,7 @@ namespace RobustApi.Application
             // Registramos cada Use Case individualmente
             services.AddScoped<RegisterUserUsecase>();
             services.AddScoped<LoginUserUseCase>();
+            services.AddScoped<ListUsersUseCase>();
         }
 
         private static void AddFluentValidator(IServiceCollection services)

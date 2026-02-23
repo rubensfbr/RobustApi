@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using RobustApi.Application.DTOs.User.Register;
 
-namespace RobustApi.Application.Usecases.User.Register
+namespace RobustApi.Application.Validator
 {
     public class RegisterUserValidator : AbstractValidator<RequestRegisterUser>
     {

@@ -9,6 +9,8 @@ namespace RobustApi.Infrastructure.Data
 
         public DbSet<User> User { get; set; }
 
+        public DbSet<Product> Products { get; set; }
+
     }
 
 }

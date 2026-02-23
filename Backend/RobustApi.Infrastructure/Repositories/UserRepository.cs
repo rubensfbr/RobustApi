@@ -25,5 +25,13 @@ namespace RobustApi.Infrastructure.Repositories
                 .FirstOrDefaultAsync(u => u.Email == email, ct);
         }
 
+        public async Task<IEnumerable<User>> GetListUsersAsync(int skip, int take, CancellationToken ct)
+        {
+            return await _context.User
+            .AsNoTracking()
+            .Skip(skip)
+            .Take(take)
+            .ToListAsync(ct);
+        }
     }
 }

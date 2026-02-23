@@ -1,6 +1,5 @@
 ﻿using RobustApi.Application.DTOs.User.Register;
 using RobustApi.Domain.Entities;
-using System.Linq.Expressions;
 
 namespace RobustApi.Application.Mapping
 {

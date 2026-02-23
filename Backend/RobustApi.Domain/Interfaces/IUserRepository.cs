@@ -8,6 +8,8 @@ namespace RobustApi.Domain.Interfaces
 
         Task<User?> GetByEmail(string email, CancellationToken ct);
 
+        Task<IEnumerable<User>> GetListUsersAsync(int skip, int take, CancellationToken ct);
+
 
 
 
