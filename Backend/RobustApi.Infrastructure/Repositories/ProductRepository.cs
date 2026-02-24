@@ -1,8 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RobustApi.Application.DTOs.Product.Add;
-using RobustApi.Application.Mapping;
 using RobustApi.Domain.Entities;
-using RobustApi.Domain.Interfaces;
+using RobustApi.Domain.Interfaces.Repositories;
 using RobustApi.Infrastructure.Data;
 
 namespace RobustApi.Infrastructure.Repositories
@@ -26,18 +25,12 @@ namespace RobustApi.Infrastructure.Repositories
            .ToListAsync(ct);
         }
 
-        public async Task<Product> GetByIdAsync(Guid id, CancellationToken ct)
+        public async Task<Product?> GetByIdAsync(int id, CancellationToken ct)
         {
             return await _context.Products
                  .AsNoTracking()
-                 .Where(p => p.Id.Equals(id))
-                 .Select(ProductMapping.ProductToResponse)
-                 .FirstOrDefault();
-                
-                 
-                 ;
-
-            // await _context.Products.AsNoTracking().Where(x => x.Id == id).Select(UserMapping.ToResponseExpression).FirstOrDefaultAsync();
+                 .FirstOrDefaultAsync(p => p.Id == id, cancellationToken: ct);
+            ;
         }
     }
 }

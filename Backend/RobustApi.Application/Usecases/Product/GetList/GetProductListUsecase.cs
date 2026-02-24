@@ -2,7 +2,7 @@
 using RobustApi.Application.DTOs.Page;
 using RobustApi.Application.DTOs.PageResponse;
 using RobustApi.Application.DTOs.Product.GetList;
-using RobustApi.Domain.Interfaces;
+using RobustApi.Domain.Interfaces.Repositories;
 
 namespace RobustApi.Application.Usecases.Product.GetList
 {

@@ -2,7 +2,7 @@
 using RobustApi.Application.DTOs.Product.Add;
 using RobustApi.Application.Exceptions.User;
 using RobustApi.Application.Mapping;
-using RobustApi.Domain.Interfaces;
+using RobustApi.Domain.Interfaces.Repositories;
 
 namespace RobustApi.Application.Usecases.Product.Add
 {
@@ -11,7 +11,7 @@ namespace RobustApi.Application.Usecases.Product.Add
         private readonly IProductsRepository _repository = repository;
         private readonly IValidator<AddProductRequest> _validator = validator;
 
-        public async Task<AddProductResponse> AddProduct(AddProductRequest request, CancellationToken ct)
+        public async Task<AddProductResponse> Execute(AddProductRequest request, CancellationToken ct)
         {
             await Validate(request, ct);
 

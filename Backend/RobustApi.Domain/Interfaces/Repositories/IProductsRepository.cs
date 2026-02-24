@@ -1,6 +1,6 @@
 ﻿using RobustApi.Domain.Entities;
 
-namespace RobustApi.Domain.Interfaces
+namespace RobustApi.Domain.Interfaces.Repositories
 {
     public interface IProductsRepository
     {
@@ -8,6 +8,6 @@ namespace RobustApi.Domain.Interfaces
 
         Task<IEnumerable<Product>> GetAllProduct(int skip, int take, CancellationToken ct);
 
-        Task<Product?> GetByIdAsync(Guid id, CancellationToken ct);
+        Task<Product?> GetByIdAsync(int id, CancellationToken ct);
     }
 }

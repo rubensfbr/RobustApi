@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using RobustApi.Domain.Interfaces;
+using RobustApi.Domain.Interfaces.Repositories;
 using RobustApi.Infrastructure.Data;
 using RobustApi.Infrastructure.Repositories;
 using System.Reflection;

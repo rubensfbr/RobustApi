@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using RobustApi.Application.DTOs.User.Register;
 using RobustApi.Application.Exceptions.User;
 using RobustApi.Application.Mapping;
-using RobustApi.Domain.Interfaces;
+using RobustApi.Domain.Interfaces.Repositories;
 
 namespace RobustApi.Application.Usecases.User.Register
 {

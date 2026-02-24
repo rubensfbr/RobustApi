@@ -1,7 +1,7 @@
 ﻿using RobustApi.Application.DTOs.Page;
 using RobustApi.Application.DTOs.PageResponse;
 using RobustApi.Application.DTOs.User.ListUsers;
-using RobustApi.Domain.Interfaces;
+using RobustApi.Domain.Interfaces.Repositories;
 
 namespace RobustApi.Application.Usecases.User.ListUsers
 {

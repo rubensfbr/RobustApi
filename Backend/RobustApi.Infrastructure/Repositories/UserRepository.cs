@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RobustApi.Domain.Entities;
-using RobustApi.Domain.Interfaces;
+using RobustApi.Domain.Interfaces.Repositories;
 using RobustApi.Infrastructure.Data;
 
 namespace RobustApi.Infrastructure.Repositories

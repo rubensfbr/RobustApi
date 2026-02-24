@@ -1,6 +1,6 @@
 ﻿using RobustApi.Domain.Entities;
 
-namespace RobustApi.Domain.Interfaces
+namespace RobustApi.Domain.Interfaces.Repositories
 {
     public interface IUserRepository
     {
