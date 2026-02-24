@@ -49,6 +49,7 @@ namespace RobustApi.Infrastructure
         private static void AddRepository(IServiceCollection services)
         {
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IProductsRepository, ProductRepository>();
         }
 
         private static void AddAuthentication(IServiceCollection services, IConfiguration configuration)

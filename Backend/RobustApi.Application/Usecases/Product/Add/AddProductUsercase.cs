@@ -4,7 +4,7 @@ using RobustApi.Application.Exceptions.User;
 using RobustApi.Application.Mapping;
 using RobustApi.Domain.Interfaces;
 
-namespace RobustApi.Application.Usecases.Product
+namespace RobustApi.Application.Usecases.Product.Add
 {
     public class AddProductUsercase(IProductsRepository repository, IValidator<AddProductRequest> validator)
     {

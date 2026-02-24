@@ -7,6 +7,8 @@
 
             UserRoutes.Routes(app);
 
+            ProductRoutes.Routes(app);
+
         }
     }
 }

@@ -46,14 +46,13 @@ namespace RobustApi.Api.Routes
                 [FromServices] ListUsersUseCase useCase,
                 CancellationToken ct) =>
             {
-                var request = new ListUsersRequest(page, items);
-                var response = await useCase.ExecuteAsync(request, ct);
+                var response = await useCase.ExecuteAsync(page, items, ct);
 
                 return Results.Ok(response);
             })
                 .RequireAuthorization() // Protege a listagem com JWT
                 .Produces<ListUsersResponse>(StatusCodes.Status200OK)
-                 .Produces<ResponseErrorJson>(StatusCodes.Status401Unauthorized);
+                .Produces<ResponseErrorJson>(StatusCodes.Status401Unauthorized);
         }
     }
 }
