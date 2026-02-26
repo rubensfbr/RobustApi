@@ -38,7 +38,7 @@ namespace RobustApi.Api.Routes
                 return Results.Ok(response);
             })
                 .RequireAuthorization() // Protege a listagem com JWT
-                .Produces<ListProductsResponse>(StatusCodes.Status200OK)
+                .Produces<ProductResponse>(StatusCodes.Status200OK)
                 .Produces<ResponseErrorJson>(StatusCodes.Status401Unauthorized);
 
 

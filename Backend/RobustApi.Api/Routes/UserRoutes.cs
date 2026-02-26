@@ -1,11 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using RobustApi.Application.DTOs.Error;
 using RobustApi.Application.DTOs.User.ListUsers;
 using RobustApi.Application.DTOs.User.Login;
 using RobustApi.Application.DTOs.User.Register;
+using RobustApi.Application.DTOs.User.Update;
 using RobustApi.Application.Usecases.User.ListUsers;
 using RobustApi.Application.Usecases.User.Login;
 using RobustApi.Application.Usecases.User.Register;
+using RobustApi.Application.Usecases.User.Update;
 
 namespace RobustApi.Api.Routes
 {
@@ -53,6 +56,17 @@ namespace RobustApi.Api.Routes
                 .RequireAuthorization() // Protege a listagem com JWT
                 .Produces<ListUsersResponse>(StatusCodes.Status200OK)
                 .Produces<ResponseErrorJson>(StatusCodes.Status401Unauthorized);
+
+
+            userRoute.MapPut("", async (
+                UpdateUserRequest request,
+                UpdateUserUsecase usecase,
+                CancellationToken ct) =>
+            {
+                await usecase.Execute(request, ct);
+
+                return Results.NoContent;
+            });
         }
     }
 }

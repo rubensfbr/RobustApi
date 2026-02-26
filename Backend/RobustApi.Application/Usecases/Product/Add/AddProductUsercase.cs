@@ -6,9 +6,9 @@ using RobustApi.Domain.Interfaces.Repositories;
 
 namespace RobustApi.Application.Usecases.Product.Add
 {
-    public class AddProductUsercase(IProductsRepository repository, IValidator<AddProductRequest> validator)
+    public class AddProductUsercase(IProductRepository repository, IValidator<AddProductRequest> validator)
     {
-        private readonly IProductsRepository _repository = repository;
+        private readonly IProductRepository _repository = repository;
         private readonly IValidator<AddProductRequest> _validator = validator;
 
         public async Task<AddProductResponse> Execute(AddProductRequest request, CancellationToken ct)

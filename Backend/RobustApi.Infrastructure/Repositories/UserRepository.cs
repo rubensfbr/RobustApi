@@ -33,5 +33,18 @@ namespace RobustApi.Infrastructure.Repositories
             .Take(take)
             .ToListAsync(ct);
         }
+
+        public async Task<User> GetByIdAsync(Guid id, CancellationToken ct)
+        {
+            return await _context.User
+                .FirstAsync(user => user.Id == id && user.Active, ct);
+        }
+
+     
+        public void Update(User user)
+        {
+            _context.User
+                 .Update(user);
+        }
     }
 }

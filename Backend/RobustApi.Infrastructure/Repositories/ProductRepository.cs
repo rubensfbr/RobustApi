@@ -1,12 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using RobustApi.Application.DTOs.Product.Add;
 using RobustApi.Domain.Entities;
 using RobustApi.Domain.Interfaces.Repositories;
 using RobustApi.Infrastructure.Data;
 
 namespace RobustApi.Infrastructure.Repositories
 {
-    public class ProductRepository(AppDbContext context) : IProductsRepository
+    public class ProductRepository(AppDbContext context) : IProductRepository
     {
         private readonly AppDbContext _context = context;
 

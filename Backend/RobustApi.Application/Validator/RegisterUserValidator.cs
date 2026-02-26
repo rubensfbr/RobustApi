@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using RobustApi.Application.DTOs.User.Register;
+using RobustApi.Application.Exceptions.Resouces;
 
 namespace RobustApi.Application.Validator
 {
@@ -8,12 +9,12 @@ namespace RobustApi.Application.Validator
         public RegisterUserValidator()
         {
             RuleFor(x => x.Name)
-                .NotEmpty().WithMessage("O nome é obrigatório.")
+                .NotEmpty().WithMessage(ResourceMessagesException.NAME_EMPTY)
                 .Length(3, 100).WithMessage("O nome deve ter entre 3 e 100 caracteres.");
 
             RuleFor(x => x.Email)
                 .NotEmpty().WithMessage("O e-mail é obrigatório.")
-                .EmailAddress().WithMessage("E-mail em formato inválido.");
+                .EmailAddress().WithMessage(ResourceMessagesException.EMAIL_INVALID);
 
             RuleFor(x => x.Password)
                 .NotEmpty().WithMessage("A senha é obrigatória.")

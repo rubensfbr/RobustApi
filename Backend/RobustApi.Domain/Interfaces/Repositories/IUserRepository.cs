@@ -10,15 +10,18 @@ namespace RobustApi.Domain.Interfaces.Repositories
 
         Task<IEnumerable<User>> GetListUsersAsync(int skip, int take, CancellationToken ct);
 
+        Task<User> GetByIdAsync(Guid id, CancellationToken ct);
+        public void Update(User user);
 
 
 
-        //Task<Usuario?> ObterPorIdAsync(Guid id, CancellationToken ct);
-        //Task<Usuario?> ObterPorEmailAsync(string email, CancellationToken ct);
-        //Task<IEnumerable<Usuario>> ListarTodosAsync(int skip, int take, CancellationToken ct);
-        //Task AdicionarAsync(Usuario usuario, CancellationToken ct);
-        //Task AtualizarAsync(Usuario usuario, CancellationToken ct);
-        //Task DeletarAsync(Guid id, CancellationToken ct);
+
+        //Task<Usuario?> GetByIdAsync(Guid id, CancellationToken ct);
+        //Task<User?> GetByEmail(string email, CancellationToken ct);
+        //Task<IEnumerable<User>> GetListUsersAsync(int skip, int take, CancellationToken ct);
+        //Task RegisterUser(User user, CancellationToken ct);
+        //Task UpdateAsync(User user, CancellationToken ct);
+        //Task DeleteAsync(Guid id, CancellationToken ct);
 
     }
 }

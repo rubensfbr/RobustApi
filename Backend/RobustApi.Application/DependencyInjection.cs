@@ -6,6 +6,7 @@ using RobustApi.Application.Usecases.Product.GetList;
 using RobustApi.Application.Usecases.User.ListUsers;
 using RobustApi.Application.Usecases.User.Login;
 using RobustApi.Application.Usecases.User.Register;
+using RobustApi.Application.Usecases.User.Update;
 
 namespace RobustApi.Application
 {
@@ -29,6 +30,7 @@ namespace RobustApi.Application
             services.AddScoped<AddProductUsercase>();
             services.AddScoped<GetProductListUsecase>();
             services.AddScoped<GetByIdProductUsecase>();
+            services.AddScoped<UpdateUserUsecase>();
         }
 
         private static void AddFluentValidator(IServiceCollection services)

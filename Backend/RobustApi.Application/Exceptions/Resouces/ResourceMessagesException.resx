@@ -120,6 +120,15 @@
   <data name="EMAIL_ALREADY_REGISTER" xml:space="preserve">
     <value>Email já cadastrado.</value>
   </data>
+  <data name="EMAIL_EMPTY" xml:space="preserve">
+    <value>O email não pode estar vazio.</value>
+  </data>
+  <data name="EMAIL_INVALID" xml:space="preserve">
+    <value>Email inválido</value>
+  </data>
+  <data name="NAME_EMPTY" xml:space="preserve">
+    <value>O nome não pode estar vazio.</value>
+  </data>
   <data name="UNKNOWN_ERROR" xml:space="preserve">
     <value>Erro desconhecido.</value>
   </data>

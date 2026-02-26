@@ -6,11 +6,11 @@ using RobustApi.Domain.Interfaces.Repositories;
 
 namespace RobustApi.Application.Usecases.Product.GetList
 {
-    public class GetProductListUsecase(IProductsRepository repository)
+    public class GetProductListUsecase(IProductRepository repository)
     {
-        private readonly IProductsRepository _repository = repository;
+        private readonly IProductRepository _repository = repository;
 
-        public async Task<ListResponse<ListProductsResponse>> ExecuteAsync(
+        public async Task<ListResponse<ProductResponse>> ExecuteAsync(
             int pages,
             int itemsByPage,
             CancellationToken ct)
@@ -19,9 +19,9 @@ namespace RobustApi.Application.Usecases.Product.GetList
 
             var list = await _repository.GetAllProduct(skip, take, ct);
 
-            var listDto = list.Select(p => new ListProductsResponse(p.Name, p.Price, p.Quantity));
+            var listDto = list.Select(p => new ProductResponse(p.Name, p.Price, p.Quantity));
 
-            return new ListResponse<ListProductsResponse>(listDto, pages, 0);
+            return new ListResponse<ProductResponse>(listDto, pages, 0);
         }
     }
 }

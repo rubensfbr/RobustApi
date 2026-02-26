@@ -5,9 +5,9 @@ using RobustApi.Domain.Interfaces.Repositories;
 
 namespace RobustApi.Application.Usecases.Product.GetById
 {
-    public class GetByIdProductUsecase(IProductsRepository repository)
+    public class GetByIdProductUsecase(IProductRepository repository)
     {
-        private readonly IProductsRepository _repository = repository;
+        private readonly IProductRepository _repository = repository;
 
 
         public async Task<AddProductResponse> Execute(int id, CancellationToken ct)

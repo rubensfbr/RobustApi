@@ -2,7 +2,7 @@
 
 namespace RobustApi.Domain.Interfaces.Repositories
 {
-    public interface IProductsRepository
+    public interface IProductRepository
     {
         Task AddProduct(Product product , CancellationToken ct);
 
