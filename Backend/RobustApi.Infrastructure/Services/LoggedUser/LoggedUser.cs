@@ -17,17 +17,18 @@ namespace RobustApi.Infrastructure.Services.LoggedUser
         private readonly IHttpContextAccessor _contextAccessor = contextAccessor;
         public async Task<User> User()
         {
-            var token = _contextAccessor.HttpContext!.Request.Headers.Authorization.ToString();
+            //var token = _contextAccessor.HttpContext!.Request.Headers.Authorization.ToString()["Bearer ".Length..].Trim();
 
-            token["Bearer ".Length..].Trim();
+            var identifier = _contextAccessor.HttpContext!.User.FindFirst(ClaimTypes.NameIdentifier)!.Value;
 
-           // var token = _tokenProvider.Value();
+            if (string.IsNullOrEmpty(identifier))
+                throw new Exception("User not authenticated or token invalid.");
 
-            var tokenHandler = new JwtSecurityTokenHandler();
+            //var tokenHandler = new JwtSecurityTokenHandler();
 
-            var jwtSecurityToken = tokenHandler.ReadJwtToken(token);
+            //var jwtSecurityToken = tokenHandler.ReadJwtToken(token);
 
-            var identifier = jwtSecurityToken.Claims.First(c => c.Type == ClaimTypes.Sid).Value;
+            //var identifier = jwtSecurityToken.Claims.First(c => c.Type == ClaimTypes.Sid).Value;
 
             var userId = Guid.Parse(identifier);
 

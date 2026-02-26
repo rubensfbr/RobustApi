@@ -19,7 +19,8 @@ namespace RobustApi.Infrastructure.Security.Tokens.Access
             var expira = DateTime.UtcNow.AddHours(double.Parse(_config["JwtSettings:ExpiracaoHoras"]!));
 
             var claims = new[] {
-            new Claim(JwtRegisteredClaimNames.Sid, UserId.ToString()),
+            new Claim(JwtRegisteredClaimNames.Sub, UserId.ToString()),
+            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()) // Adicione um ID único para o Token
            };
 
             var token = new JwtSecurityToken(

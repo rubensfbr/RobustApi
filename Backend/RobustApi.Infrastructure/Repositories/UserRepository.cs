@@ -20,9 +20,17 @@ namespace RobustApi.Infrastructure.Repositories
             // 1. AsNoTracking: Melhora a performance em consultas de leitura pura (read-only)
             // 2. FirstOrDefaultAsync: Busca o primeiro registro que bate com o e-mail
             // 3. CancellationToken: Permite cancelar a busca se o usuário desistir da requisição
-             return await _context.User
+            return await _context.User
+               .AsNoTracking()
+              // .AnyAsync(u => u.Email == email, ct);
+              .FirstOrDefaultAsync(u => u.Email.Equals(email), ct);
+        }
+
+        public async Task<bool> ExistActiveUserWithEmail(string email, CancellationToken ct)
+        {
+            return await _context.User
                 .AsNoTracking()
-                .FirstOrDefaultAsync(u => u.Email == email, ct);
+                .AnyAsync(u => u.Email == email, ct);
         }
 
         public async Task<IEnumerable<User>> GetListUsersAsync(int skip, int take, CancellationToken ct)
@@ -46,5 +54,7 @@ namespace RobustApi.Infrastructure.Repositories
             _context.User
                  .Update(user);
         }
+
+        
     }
 }

@@ -7,6 +7,8 @@ namespace RobustApi.Domain.Interfaces.Repositories
         Task RegisterUser(User user, CancellationToken ct);
 
         Task<User?> GetByEmail(string email, CancellationToken ct);
+        
+        Task<bool> ExistActiveUserWithEmail(string email, CancellationToken ct);
 
         Task<IEnumerable<User>> GetListUsersAsync(int skip, int take, CancellationToken ct);
 

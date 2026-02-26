@@ -36,8 +36,8 @@ namespace RobustApi.Application.Usecases.User.Update
 
             if (!email.Equals(request.Email)) 
             {
-               var user = _repository.GetByEmail(request.Email, ct);
-                if (user != null)
+               var existEmail = await _repository.ExistActiveUserWithEmail(request.Email, ct);
+                if (existEmail)
                 {
                     result.Errors.Add(new FluentValidation.Results.ValidationFailure("email", ResourceMessagesException.EMAIL_ALREADY_REGISTER));
                 }
