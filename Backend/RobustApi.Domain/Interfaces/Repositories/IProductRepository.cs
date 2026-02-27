@@ -9,5 +9,11 @@ namespace RobustApi.Domain.Interfaces.Repositories
         Task<IEnumerable<Product>> GetAllProduct(int skip, int take, CancellationToken ct);
 
         Task<Product?> GetByIdAsync(int id, CancellationToken ct);
+
+        Task<Product?> GetById(int id, CancellationToken ct);
+
+        Task DeleteAsync(int id, CancellationToken ct);
+
+        Task Update(Product product, CancellationToken ct);
     }
 }

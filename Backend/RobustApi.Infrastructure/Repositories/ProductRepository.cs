@@ -14,7 +14,7 @@ namespace RobustApi.Infrastructure.Repositories
             await _context.Products.AddAsync(product, ct);
             await _context.SaveChangesAsync(ct);
         }
-
+        
         public async Task<IEnumerable<Product>> GetAllProduct(int skip, int take, CancellationToken ct)
         {
             return await _context.Products
@@ -30,6 +30,24 @@ namespace RobustApi.Infrastructure.Repositories
                  .AsNoTracking()
                  .FirstOrDefaultAsync(p => p.Id == id, cancellationToken: ct);
             ;
+        }
+
+        public async Task DeleteAsync(int id, CancellationToken ct)
+        {
+            await _context.Products
+                 .Where(p => p.Id == id)
+                 .ExecuteDeleteAsync(ct);
+        }
+
+        public async Task<Product?> GetById(int id, CancellationToken ct)
+        {
+            return await _context.Products.FirstOrDefaultAsync(p => p.Id == id, ct);
+        }
+
+        public async Task Update(Product product, CancellationToken ct)
+        {
+            _context.Products.Update(product);
+            await _context.SaveChangesAsync(ct);
         }
     }
 }

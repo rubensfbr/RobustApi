@@ -1,10 +1,10 @@
 ﻿
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using RobustApi.Application.Exceptions.User;
 using RobustApi.Domain.Entities;
 using RobustApi.Domain.Interfaces.Services.LoggedUser;
 using RobustApi.Infrastructure.Data;
-using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
 namespace RobustApi.Infrastructure.Services.LoggedUser
@@ -19,10 +19,10 @@ namespace RobustApi.Infrastructure.Services.LoggedUser
         {
             //var token = _contextAccessor.HttpContext!.Request.Headers.Authorization.ToString()["Bearer ".Length..].Trim();
 
-            var identifier = _contextAccessor.HttpContext!.User.FindFirst(ClaimTypes.NameIdentifier)!.Value;
-
+            var identifier = _contextAccessor.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            
             if (string.IsNullOrEmpty(identifier))
-                throw new Exception("User not authenticated or token invalid.");
+                throw new ErrorOnAuthenticationException();
 
             //var tokenHandler = new JwtSecurityTokenHandler();
 

@@ -19,7 +19,7 @@ namespace RobustApi.Application.Usecases.Product.GetList
 
             var list = await _repository.GetAllProduct(skip, take, ct);
 
-            var listDto = list.Select(p => new ProductResponse(p.Name, p.Price, p.Quantity));
+            var listDto = list.Select(p => new ProductResponse(p.Id, p.Name, p.Price, p.Quantity));
 
             return new ListResponse<ProductResponse>(listDto, pages, 0);
         }

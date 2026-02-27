@@ -25,7 +25,7 @@ namespace RobustApi.Application.Usecases.User.Update
             user.Name = request.Name;
             user.Email = request.Email;
 
-            _repository.Update(user);
+            await _repository.Update(user, ct);
         }
 
         private async Task Validate(UpdateUserRequest request, string email, CancellationToken ct)
@@ -34,13 +34,15 @@ namespace RobustApi.Application.Usecases.User.Update
 
             var result = await validator.ValidateAsync(request, ct);
 
-            if (!email.Equals(request.Email)) 
+            if (email.Equals(request.Email))
             {
-               var existEmail = await _repository.ExistActiveUserWithEmail(request.Email, ct);
+                result.Errors.Add(new FluentValidation.Results.ValidationFailure("email", ResourceMessagesException.EMAIL_SAME_CURRENT));
+            }
+            else
+            {
+                var existEmail = await _repository.ExistActiveUserWithEmail(request.Email, ct);
                 if (existEmail)
-                {
                     result.Errors.Add(new FluentValidation.Results.ValidationFailure("email", ResourceMessagesException.EMAIL_ALREADY_REGISTER));
-                }
             }
 
             if (!result.IsValid)

@@ -48,13 +48,11 @@ namespace RobustApi.Infrastructure.Repositories
                 .FirstAsync(user => user.Id == id && user.Active, ct);
         }
 
-     
-        public void Update(User user)
-        {
-            _context.User
-                 .Update(user);
-        }
 
-        
+        public async Task Update(User user, CancellationToken ct)
+        {
+            _context.User.Update(user);
+            await _context.SaveChangesAsync(ct);
+        }
     }
 }

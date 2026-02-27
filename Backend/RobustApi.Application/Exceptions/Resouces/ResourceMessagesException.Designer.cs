@@ -88,6 +88,15 @@ namespace RobustApi.Application.Exceptions.Resouces {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to O email deve ser diferente do atual..
+        /// </summary>
+        public static string EMAIL_SAME_CURRENT {
+            get {
+                return ResourceManager.GetString("EMAIL_SAME_CURRENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to O nome não pode estar vazio..
         /// </summary>
         public static string NAME_EMPTY {

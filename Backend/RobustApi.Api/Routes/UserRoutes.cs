@@ -65,8 +65,11 @@ namespace RobustApi.Api.Routes
             {
                 await usecase.Execute(request, ct);
 
-                return Results.NoContent;
-            });
+                return Results.NoContent();
+            })
+                .RequireAuthorization()
+                .Produces(StatusCodes.Status204NoContent)
+                .Produces<ResponseErrorJson>(StatusCodes.Status400BadRequest);
         }
     }
 }

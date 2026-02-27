@@ -13,7 +13,8 @@ namespace RobustApi.Domain.Interfaces.Repositories
         Task<IEnumerable<User>> GetListUsersAsync(int skip, int take, CancellationToken ct);
 
         Task<User> GetByIdAsync(Guid id, CancellationToken ct);
-        public void Update(User user);
+
+        Task Update(User user, CancellationToken ct);
 
 
 
