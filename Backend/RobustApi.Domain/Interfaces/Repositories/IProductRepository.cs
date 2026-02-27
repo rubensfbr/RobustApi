@@ -15,5 +15,7 @@ namespace RobustApi.Domain.Interfaces.Repositories
         Task DeleteAsync(int id, CancellationToken ct);
 
         Task Update(Product product, CancellationToken ct);
+
+        Task<int> CountAsync(CancellationToken ct);
     }
 }

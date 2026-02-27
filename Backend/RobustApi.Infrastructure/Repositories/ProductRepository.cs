@@ -49,5 +49,10 @@ namespace RobustApi.Infrastructure.Repositories
             _context.Products.Update(product);
             await _context.SaveChangesAsync(ct);
         }
+
+        public async Task<int> CountAsync(CancellationToken ct)
+        {
+            return await _context.Products.CountAsync(ct);
+        }
     }
 }

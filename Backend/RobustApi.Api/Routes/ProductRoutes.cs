@@ -2,7 +2,7 @@
 using RobustApi.Application.DTOs.Error;
 using RobustApi.Application.DTOs.Product.Add;
 using RobustApi.Application.DTOs.Product.Delete;
-using RobustApi.Application.DTOs.Product.GetList;
+using RobustApi.Application.DTOs.Product.Get;
 using RobustApi.Application.DTOs.Product.Update;
 using RobustApi.Application.Usecases.Product.Add;
 using RobustApi.Application.Usecases.Product.Delete;

@@ -2,8 +2,6 @@
 using FluentValidation;
 using RobustApi.Application.DTOs.Product.Add;
 using RobustApi.Application.DTOs.Product.Update;
-using RobustApi.Application.Exceptions.User;
-using RobustApi.Application.Mapping;
 using RobustApi.Domain.Interfaces.Repositories;
 
 namespace RobustApi.Application.Usecases.Product.Update
@@ -29,7 +27,7 @@ namespace RobustApi.Application.Usecases.Product.Update
 
             await _repository.Update(product, ct);
 
-            return new UpdateProductResponse(false, "Atualization success");
+            return new UpdateProductResponse(true, "Atualization success");
 
         }
 
